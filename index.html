@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>sanctuary.l0w</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>sanctuary.l0w</h1>
+    <p></p>
+  </header>
+
+  <main>
+    <section class="hero" id="index">
+      <div class="archive-panel">
+        <h2>WHEREAMI??</h2>
+        <p class="archive-intro">
+          this is my personal portfolio where I share my work, research, and maybe some thoughts / tutorials ( ͡° ͜ʖ ͡°)
+          the website is rather very minimalistic, but the endgoal is to share what I geek around the wholeday sitting on
+          a chair somewhere :V
+        
+        </p>
+        <figure class="detail-image">
+          <img src="assets/CD.png" alt="low.sys memory card">
+          <figcaption>wanna see some cool stuff? <br> <a href="https://github.com/Amine0x0"> @Check my github</a></figcaption>
+        </figure>
+      </div>
+
+      <section class="memory-panel" aria-label="Memory card">
+        <iframe
+          class="orbit-video"
+          src="https://www.youtube-nocookie.com/embed/yfZFNfdKp40?autoplay=1&mute=1&controls=0&rel=0&loop=1&playlist=yfZFNfdKp40&playsinline=1&vq=tiny"
+          title="Orbit background video"
+          allow="autoplay; encrypted-media; picture-in-picture"
+        ></iframe>
+        <nav class="orbit-nav" aria-label="Primary navigation">
+          <a class="nav-top" href="#index">INDEX</a>
+          <a class="nav-right" href="#projects">PROJECTS</a>
+          <a class="nav-bottom" href="#research">RESEARCH</a>
+          <a class="nav-left" href="#about">ABOUT</a>
+        </nav>
+
+        <div class="spin-stage">
+          <div class="spin-3d">
+            <img src="assets/lowchip.png" alt="Rotating low.sys memory card" class="layer front">
+            <img src="assets/lowchip.png" alt="" class="layer mid-1" aria-hidden="true">
+            <img src="assets/lowchip.png" alt="" class="layer mid-2" aria-hidden="true">
+            <img src="assets/lowchip.png" alt="" class="layer mid-3" aria-hidden="true">
+            <img src="assets/lowchip.png" alt="" class="layer mid-4" aria-hidden="true">
+            <img src="assets/lowchip.png" alt="" class="layer back" aria-hidden="true">
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="content-section" id="about">
+      <p class="section-number">01</p>
+      <h2>About</h2>
+      <p>
+        I like knowing how things actually work under the hood. Most of my time goes into low level systems programming, networking, and lately reverse engineering / writing C and C++ close to the OS. I spend a lot of time working directly with POSIX and Linux syscalls, raw sockets, I/O multiplexing, 
+        , and digging throught the binaries and OS internals.
+    My day to day setup is pretty simple and terminal first: Linux, Zsh, tmux, and an IDE. I like keeping things small, readable, and predictable 
+    When I'm not staring at a terminal, I'm usually making minimal electronic music and messing around with sound design. Feel free to look around and if you're into systems, security, or music, I'm always happy to chat.
+      </p>
+    </section>
+
+    <section class="content-section" id="projects">
+      <p class="section-number">02</p>
+      <h2>Projects</h2>
+      <div class="project-list">
+        <a href="https://github.com/Amine0x0/rfc1459d"><span>rfc1459d</span><small>a minimal implementation of an IRC server using C++</small><span class="project-url">github.com/Amine0x0/rfc1459d</span></a>
+        <a href="https://github.com/Amine0x0/arachnida"><span>arachnida</span><small>a web crawler that extracts targeted file types from a website and an EXIF tool analyzer</small><span class="project-url">github.com/Amine0x0/arachnida</span></a>
+        <a href="https://github.com/Amine0x0/PSrepo-WIP-"><span>PSREPO</span><small>a mobile app experiment where I used the PS4 jailbreak exploit to easily get .pkgs off different sources and send them in a crafted packet to the ps4</small><span class="project-url">github.com/Amine0x0/PSrepo-WIP-</span></a>
+        <a href="https://github.com/Amine0x0/cub3d"><span>Cub3d</span><small>a wolfenstein replica to learn about 3d raycasting written in C</small><span class="project-url">github.com/Amine0x0/cub3d</span></a>
+        <a href="https://github.com/Amine0x0/minishell_90"><span>minishell</span><small>a minimal implementation of the shell that have most of the everyday use features</small><span class="project-url">github.com/Amine0x0/minishell_90</span></a>
+        <a href="https://github.com/Amine0x0/Inception"><span>Inception</span><small>a small Docker based infrastructure with NGINX, WordPress, and MariaDb</small><span class="project-url">github.com/Amine0x0/Inception</span></a>
+        <a href="https://github.com/Amine0x0/InceptionDeployer"><span>InceptionDeployer</span><small>a utility written in go, that generates the Inception Project itself, was made as an experiment for self written code and autodeployement</small><span class="project-url">github.com/Amine0x0/InceptionDeployer</span></a>
+        <a href="https://github.com/Amine0x0/FDF"><span>FDF</span><small>an implementation of a visual wireframe using the mlx library written in C</small><span class="project-url">github.com/Amine0x0/FDF</span></a>
+        <a href="https://github.com/Amine0x0/ft_ping"><span>ft_ping</span><small>a recreational Project of the ping command (see man ping) in modern C++</small><span class="project-url">github.com/Amine0x0/ft_ping</span></a>
+        <a href="https://github.com/Amine0x0/localproxy"><span>localproxy</span><small>a utility written in nestjs where i experimented with listening on outside events and execute commands on an Azure machine</small><span class="project-url">github.com/Amine0x0/localproxy</span></a>
+        <a href="https://github.com/Amine0x0/nexus"><span>nexus</span><small>a webapp written in the react/nest.js stack, where i learnt a little about web developpement, monitoring stack, and microservices</small><span class="project-url">github.com/Amine0x0/nexus</span></a>
+        <a href="https://github.com/Amine0x0/tvsk-"><span>tvsk-</span><small>a TUI task manager writte in C++98 where i learned a litte bit about managing data</small><span class="project-url">github.com/Amine0x0/tvsk-</span></a>
+        <a href="https://github.com/Amine0x0/cursus"><span>cursus</span><small>a collection of all my cursus at the holy 42 school</small><span class="project-url">github.com/Amine0x0/cursus</span></a>
+        <a href="https://github.com/Amine0x0/minicpu"><span>minicpu</span><small>a very humble attempt to recreate a very tiny virtual cpu in memory</small><span class="project-url">github.com/Amine0x0/minicpu</span></a>
+
+      </div>
+    </section>
+
+    <section class="content-section" id="research">
+      <p class="section-number">03</p>
+      <h2>Research</h2>
+      <div class="research-notes">
+        <p>nothing to see here </p>
+      </div>
+    </section>
+
+    <section class="content-section" id="contact">
+      <p class="section-number">04</p>
+      <h2>Contact</h2>
+      <div class="contact-list">
+        <a href="mailto:lowtix15@gmail.com">lowtix15@gmail.com</a>
+        <a href="github.com/Amine0x0">GitHub</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
