@@ -4,7 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>sanctuary.l0w</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/kursor@0.0.14/dist/kursor.css">
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/kursor@0.0.14/dist/kursor.js"></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", function () {
+      if (window.matchMedia("(pointer: fine)").matches && typeof window.kursor === "function") {
+        new window.kursor({
+          type: 1,
+          removeDefaultCursor: true,
+          color: "#000000"
+        });
+      }
+    });
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -30,7 +43,7 @@
       <section class="memory-panel" aria-label="Memory card">
         <iframe
           class="orbit-video"
-          src="https://www.youtube-nocookie.com/embed/yfZFNfdKp40?autoplay=1&mute=1&controls=0&rel=0&loop=1&playlist=yfZFNfdKp40&playsinline=1&vq=tiny"
+          src="https://www.youtube-nocookie.com/embed/yfZFNfdKp40?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&rel=0&loop=1&playlist=yfZFNfdKp40&playsinline=1&vq=tiny"
           title="Orbit background video"
           allow="autoplay; encrypted-media; picture-in-picture"
         ></iframe>

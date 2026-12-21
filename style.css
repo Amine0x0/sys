@@ -1,22 +1,42 @@
 @font-face {
   font-family: VerdanaCustom;
-  src: url("fonts/verdana.ttf");
+  src: url("fonts/VT323-Regular.ttf");
 }
 
 @font-face {
   font-family: VerdanaCustom;
-  src: url("fonts/verdana-bold.ttf");
+  src: url("fonts/VT323-Regular.ttf");
   font-weight: 700;
 }
 
 :root {
-  --ink: #b2c087;
-  --paper: #050505;
-  --line: rgba(178, 192, 135, 0.22);
+  --ink: #202226;
+  --muted: #59616a;
+  --paper: #f3f5f6;
+  --surface: #ffffff;
+  --cool: #dfe5ea;
+  --accent: #d71920;
+  --line: rgba(32, 34, 38, 0.16);
 }
 
 * {
   box-sizing: border-box;
+}
+
+::selection {
+  background: #59616a;
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background: #59616a;
+  color: #ffffff;
+}
+
+.kursor,
+.kursorChild {
+  z-index: 2147483647 !important;
+  pointer-events: none !important;
 }
 
 html,
@@ -40,11 +60,13 @@ body {
   justify-content: center;
   align-items: center;
   text-align: center;
+  background: var(--surface);
+  color: var(--ink);
 }
 
 .site-header h1 {
   margin: 0;
-  font-size: clamp(1.8rem, 3vw, 3.2rem);
+  font-size: clamp(2.2rem, 3.6vw, 3.8rem);
   line-height: 1;
   letter-spacing: -0.055em;
   font-weight: 700;
@@ -66,11 +88,13 @@ body {
   padding: clamp(28px, 4vw, 64px);
   border-right: 1px solid var(--line);
   text-align: center;
+  background: var(--surface);
+  color: var(--ink);
 }
 
 .archive-panel h2 {
   margin: 0;
-  font-size: clamp(1.8rem, 2.6vw, 3rem);
+  font-size: clamp(2.2rem, 3.2vw, 3.6rem);
   line-height: 1;
   letter-spacing: -0.045em;
   text-transform: uppercase;
@@ -79,8 +103,9 @@ body {
 .archive-intro {
   margin: 0;
   max-width: 34em;
-  font-size: clamp(0.78rem, 0.9vw, 0.92rem);
-  line-height: 1.55;
+  font-size: clamp(1rem, 1.15vw, 1.2rem);
+  line-height: 1.45;
+  color: var(--muted);
 }
 
 .detail-image {
@@ -101,15 +126,15 @@ body {
 
 .detail-image figcaption {
   margin-top: 9px;
-  color: rgba(178, 192, 135, 0.48);
-  font-size: 0.58rem;
+  color: var(--muted);
+  font-size: 0.72rem;
   letter-spacing: 0.12em;
   line-height: 1.5;
 }
 
 .detail-image figcaption a {
-  color: var(--ink);
-  font-size: 0.72rem;
+  color: var(--accent);
+  font-size: 0.88rem;
   letter-spacing: 0.08em;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
@@ -121,6 +146,7 @@ body {
   display: grid;
   place-items: center;
   overflow: hidden;
+  background: var(--cool);
 }
 
 .orbit-video {
@@ -130,11 +156,21 @@ body {
   width: 177.7778vh;
   height: 100vh;
   border: 0;
-  opacity: 0.14;
+  visibility: visible;
+  opacity: 1;
   pointer-events: none;
   transform: translate(-50%, -50%) scale(1.18);
   z-index: 0;
   contain: strict;
+}
+
+.memory-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(223, 229, 234, 0.86);
+  pointer-events: none;
 }
 
 .orbit-nav {
@@ -152,7 +188,7 @@ body {
   position: absolute;
   pointer-events: auto;
   color: var(--ink);
-  font-size: clamp(0.68rem, 1vw, 0.82rem);
+  font-size: clamp(0.88rem, 1.15vw, 1.05rem);
   letter-spacing: 0.19em;
   text-decoration: none;
   isolation: isolate;
@@ -166,7 +202,7 @@ body {
   display: grid;
   place-items: center;
   position: relative;
-  z-index: 1;
+  z-index: 3;
 }
 
 .spin-3d {
@@ -205,11 +241,11 @@ body {
 }
 
 .orbit-nav a:hover {
-  color: black;
+  color: var(--surface);
 }
 
 .orbit-nav a:hover::before {
-  background-color: white;
+  background-color: var(--accent);
 }
 
 .nav-top {
@@ -244,18 +280,24 @@ body {
   align-content: start;
   padding: clamp(48px, 6vw, 88px) clamp(28px, 8vw, 140px);
   border-top: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.content-section:nth-of-type(even) {
+  background: var(--paper);
 }
 
 .section-number {
   margin: 8px 0 0;
-  color: rgba(178, 192, 135, 0.5);
-  font-size: 0.58rem;
+  color: var(--accent);
+  font-size: 0.72rem;
   letter-spacing: 0.16em;
 }
 
 .content-section h2 {
   margin: 0;
-  font-size: clamp(2.2rem, 4vw, 4.5rem);
+  font-size: clamp(2.8rem, 4.8vw, 5.2rem);
   line-height: 0.88;
   letter-spacing: -0.065em;
 }
@@ -263,8 +305,9 @@ body {
 .content-section > p:not(.section-number) {
   max-width: 900px;
   margin: 8px 0 0;
-  font-size: clamp(0.78rem, 1.2vw, 1rem);
+  font-size: clamp(1rem, 1.35vw, 1.18rem);
   line-height: 1.75;
+  color: var(--muted);
 }
 
 .project-list {
@@ -285,12 +328,12 @@ body {
 }
 
 .project-list a > span:first-child {
-  font-size: 1rem;
+  font-size: 1.18rem;
 }
 
 .project-list small {
-  color: rgba(178, 192, 135, 0.72);
-  font-size: 0.9rem;
+  color: var(--muted);
+  font-size: 1.05rem;
   line-height: 1.55;
   letter-spacing: 0.04em;
 }
@@ -298,8 +341,8 @@ body {
 .project-url {
   min-width: 0;
   overflow: hidden;
-  color: rgba(178, 192, 135, 0.72);
-  font-size: 0.82rem;
+  color: var(--muted);
+  font-size: 0.95rem;
   text-align: right;
   text-overflow: ellipsis;
   white-space: nowrap;
