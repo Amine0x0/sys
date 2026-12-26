@@ -3,17 +3,58 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>sanctuary.l0w</title>
+  <title>l0w_</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/kursor@0.0.14/dist/kursor.css">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/kursor@0.0.14/dist/kursor.js"></script>
   <script>
     window.addEventListener("DOMContentLoaded", function () {
+      var orbitVideo = document.querySelector(".orbit-video");
+      var soundButton = document.querySelector(".sound-toggle");
+      var detailImage = document.querySelector(".detail-image");
+
+      function syncDiskSoundState() {
+        if (detailImage) {
+          detailImage.classList.toggle("is-playing", !orbitVideo.paused && !orbitVideo.muted);
+        }
+      }
+
+      if (orbitVideo && soundButton) {
+        orbitVideo.volume = 0.7;
+        orbitVideo.muted = false;
+        orbitVideo.play().then(function () {
+          soundButton.textContent = "Stop";
+          syncDiskSoundState();
+        }).catch(function () {
+          orbitVideo.muted = true;
+          orbitVideo.play().catch(function () {});
+          soundButton.textContent = "Start sound";
+        });
+
+        orbitVideo.addEventListener("playing", syncDiskSoundState);
+        orbitVideo.addEventListener("pause", syncDiskSoundState);
+        orbitVideo.addEventListener("volumechange", syncDiskSoundState);
+
+        soundButton.addEventListener("click", function () {
+          if (orbitVideo.muted) {
+            orbitVideo.muted = false;
+            orbitVideo.volume = 0.7;
+            orbitVideo.play().catch(function () {});
+            soundButton.textContent = "Stop";
+            syncDiskSoundState();
+          } else {
+            orbitVideo.muted = true;
+            soundButton.textContent = "Start sound";
+            syncDiskSoundState();
+          }
+        });
+      }
+
       if (window.matchMedia("(pointer: fine)").matches && typeof window.kursor === "function") {
         new window.kursor({
           type: 1,
           removeDefaultCursor: true,
-          color: "#000000"
+          color: "#ffffff"
         });
       }
     });
@@ -21,7 +62,7 @@
 </head>
 <body>
   <header class="site-header">
-    <h1>sanctuary.l0w</h1>
+    <h1>l0w_</h1>
   </header>
 
   <main>
@@ -41,29 +82,22 @@
       </div>
 
       <section class="memory-panel" aria-label="Memory card">
-        <iframe
+        <video
           class="orbit-video"
-          src="https://www.youtube-nocookie.com/embed/yfZFNfdKp40?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&rel=0&loop=1&playlist=yfZFNfdKp40&playsinline=1&vq=tiny"
-          title="Orbit background video"
-          allow="autoplay; encrypted-media; picture-in-picture"
-        ></iframe>
+          src="https://pub-5d05c466f86648d7a1c72fd53a084617.r2.dev/videoplayback.mp4"
+          autoplay
+          loop
+          playsinline
+          preload="auto"
+          aria-label="Background video"
+        ></video>
+        <button class="sound-toggle" type="button">Stop</button>
         <nav class="orbit-nav" aria-label="Primary navigation">
           <a class="nav-top" href="#index">INDEX</a>
           <a class="nav-right" href="#projects">PROJECTS</a>
           <a class="nav-bottom" href="#research">RESEARCH</a>
           <a class="nav-left" href="#about">ABOUT</a>
         </nav>
-
-        <div class="spin-stage">
-          <div class="spin-3d">
-            <img src="assets/lowchip.png" alt="Rotating low.sys memory card" class="layer front">
-            <img src="assets/lowchip.png" alt="" class="layer mid-1" aria-hidden="true">
-            <img src="assets/lowchip.png" alt="" class="layer mid-2" aria-hidden="true">
-            <img src="assets/lowchip.png" alt="" class="layer mid-3" aria-hidden="true">
-            <img src="assets/lowchip.png" alt="" class="layer mid-4" aria-hidden="true">
-            <img src="assets/lowchip.png" alt="" class="layer back" aria-hidden="true">
-          </div>
-        </div>
       </section>
     </section>
 
